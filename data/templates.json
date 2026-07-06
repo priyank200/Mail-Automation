@@ -1,0 +1,29 @@
+{
+    "templates": [
+        {
+            "id": 1,
+            "subject": "{{first_name}} can do much more with its computer lab",
+            "html_file": "Qbitz_Email_1_Transform_Computer_Lab.html"
+        },
+        {
+            "id": 2,
+            "subject": "Give your teachers more time to teach, not check papers",
+            "html_file": "Qbitz_Email_2_Save_Teachers_Time.html"
+        },
+        {
+            "id": 3,
+            "subject": "Help your students get comfortable with computer-based exams",
+            "html_file": "Qbitz_Email_3_Prepare_Students_for_CBT.html"
+        },
+        {
+            "id": 4,
+            "subject": "You already have everything you need to conduct digital exams",
+            "html_file": "Qbitz_Email_4_No_New_Hardware.html"
+        },
+        {
+            "id": 5,
+            "subject": "A small idea for {{first_name}}",
+            "html_file": "Qbitz_Email_5_Founders_Note.html"
+        }
+    ]
+}
