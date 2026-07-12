@@ -57,6 +57,47 @@ with col2:
 st.markdown("---")
 
 # ============================================================
+# Attachment
+# ============================================================
+
+attachment_file = st.file_uploader(
+    "Optional Attachment",
+    type=[
+        "pdf",
+        "docx",
+        "pptx",
+        "xlsx",
+        "csv",
+        "png",
+        "jpg",
+        "jpeg",
+        "zip",
+    ],
+)
+
+attachment_path = None
+
+if attachment_file:
+
+    temp_attachment = tempfile.NamedTemporaryFile(
+        delete=False,
+        suffix=Path(attachment_file.name).suffix,
+    )
+
+    temp_attachment.write(
+        attachment_file.getvalue()
+    )
+
+    temp_attachment.close()
+
+    attachment_path = temp_attachment.name
+    attachment_name = attachment_file.name
+
+    st.success(
+        f"✅ Attachment: {attachment_file.name}"
+    )
+
+# ============================================================
 # Save Uploaded Files
 # ============================================================
 contacts_path = None
@@ -209,22 +250,23 @@ if preview_btn:
 
     else:
 
-        if st.session_state.campaign:
+        # if st.session_state.campaign:
 
-            campaign = st.session_state.campaign
+        #     campaign = st.session_state.campaign
 
-        else:
+        # else:
 
-            campaign = CampaignManager(
-                contacts_path=contacts_path,
-                templates_path=templates_path,
-                min_delay=min_delay,
-                max_delay=max_delay,
-                test_mode=test_mode,
-                test_count=test_count,
-            )
+        campaign = CampaignManager(
+            contacts_path=contacts_path,
+            templates_path=templates_path,
+            attachment_path=attachment_path,
+            min_delay=min_delay,
+            max_delay=max_delay,
+            test_mode=test_mode,
+            test_count=test_count,
+        )
 
-            st.session_state.campaign = campaign
+        st.session_state.campaign = campaign
 
         previews = campaign.preview()
 
@@ -262,18 +304,20 @@ if start_btn:
         st.error("Please upload both files.")
     else:
 
-       if st.session_state.campaign:
-            campaign = st.session_state.campaign
-       else:
-            campaign = CampaignManager(
-                contacts_path=contacts_path,
-                templates_path=templates_path,
-                min_delay=min_delay,
-                max_delay=max_delay,
-                test_mode=test_mode,
-                test_count=test_count,
-            )
-            st.session_state.campaign = campaign
+    #    if st.session_state.campaign:
+    #         campaign = st.session_state.campaign
+    #    else:
+        campaign = CampaignManager(
+            contacts_path=contacts_path,
+            templates_path=templates_path,
+            min_delay=min_delay,
+            max_delay=max_delay,
+            test_mode=test_mode,
+            test_count=test_count,
+            attachment_path=attachment_path,
+            attachment_name=attachment_name,
+        )
+        st.session_state.campaign = campaign
 
     if dry_run:
 

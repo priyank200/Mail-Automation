@@ -14,7 +14,7 @@ Author: Priyank
 
 import logging
 import mimetypes
-from random import random
+import random
 import smtplib
 import ssl
 import time
@@ -112,7 +112,8 @@ class MailSender:
         subject,
         plain_text,
         html_text=None,
-        attachment=None
+        attachment_path=None,
+        attachment_name=None
     ):
 
         msg = EmailMessage()
@@ -130,9 +131,9 @@ class MailSender:
         # Attachment
         # ----------------------------
 
-        if attachment:
+        if attachment_path:
 
-            attachment = Path(attachment)
+            attachment = Path(attachment_path)
 
             if attachment.exists():
 
@@ -151,7 +152,7 @@ class MailSender:
                         f.read(),
                         maintype=maintype,
                         subtype=subtype,
-                        filename=attachment.name,
+                        filename=attachment_name or attachment.name,
                     )
 
         return msg
@@ -164,7 +165,8 @@ class MailSender:
         subject,
         plain_text,
         html_text=None,
-        attachment=None,
+        attachment_path=None,
+        attachment_name=None
     ):
 
         message = self._build_message(
@@ -172,7 +174,8 @@ class MailSender:
             subject,
             plain_text,
             html_text,
-            attachment,
+            attachment_path,
+            attachment_name
         )
 
         last_error = ""

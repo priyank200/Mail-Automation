@@ -21,6 +21,8 @@ class CampaignManager:
         self,
         contacts_path,
         templates_path,
+        attachment_path=None,
+        attachment_name=None,
         min_delay=DEFAULT_MIN_DELAY,
         max_delay=DEFAULT_MAX_DELAY,
         test_mode=False,
@@ -39,6 +41,9 @@ class CampaignManager:
         self.contacts_path = contacts_path
 
         self.df = pd.read_excel(contacts_path)
+        
+        self.attachment_path = attachment_path
+        self.attachment_name = attachment_name
 
         self.min_delay = min_delay
         self.max_delay = max_delay
@@ -169,6 +174,8 @@ class CampaignManager:
                         subject=subject,
                         plain_text=plain_text,
                         html_text=html_text,
+                        attachment_path=self.attachment_path,
+                        attachment_name=self.attachment_name
                     )
 
                 if success:
