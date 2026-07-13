@@ -21,7 +21,12 @@ import time
 from email.message import EmailMessage
 from pathlib import Path
 
-from config import SMTP_PORT, SMTP_SERVER, MAX_RETRY
+from config import (
+    SMTP_PORT,
+    SMTP_SERVER,
+    MAX_RETRY,
+    SENDER_NAME,
+)
 
 # ============================================================
 # Logger
@@ -118,7 +123,8 @@ class MailSender:
 
         msg = EmailMessage()
 
-        msg["From"] = self.sender_email
+        # msg["From"] = self.sender_email
+        msg["From"] = f"{SENDER_NAME} <{self.sender_email}>"
         msg["To"] = recipient
         msg["Subject"] = subject
 

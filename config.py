@@ -34,6 +34,11 @@ SMTP_PORT = int(os.getenv("SMTP_PORT"))
 SENDER_EMAIL = os.getenv("SENDER_EMAIL")
 EMAIL_PASSWORD = os.getenv("EMAIL_PASSWORD")
 
+SENDER_NAME = os.getenv(
+    "SENDER_NAME",
+    "Qbitz Team",
+)
+
 # ============================================================
 # Output
 # ============================================================
